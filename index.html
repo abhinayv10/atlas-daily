@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Daily is now Globenaut</title>
+<script>
+  // Atlas Daily moved to /globenaut/. Retire the old offline copy, then forward (keeping any #merge= hand-off).
+  (function () {
+    var to = "https://abhinayv10.github.io/globenaut/" + location.search + location.hash;
+    var go = function () { location.replace(to); };
+    if (!("serviceWorker" in navigator)) return go();
+    var t = setTimeout(go, 1500);
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      return Promise.all(rs.filter(function (r) { return r.scope.indexOf("/atlas-daily/") > -1; }).map(function (r) { return r.unregister(); }));
+    }).then(function () { clearTimeout(t); go(); }, function () { clearTimeout(t); go(); });
+  })();
+</script>
+<style>body{background:#050a14;color:#e8f1ff;font:16px ui-monospace,monospace;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#4de3ff}</style>
+</head>
+<body><p>Atlas Daily is now <a href="https://abhinayv10.github.io/globenaut/">Globenaut</a>. Taking you there…</p></body>
+</html>
